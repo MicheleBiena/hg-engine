@@ -9,8 +9,8 @@ checkout. Start here, then follow the linked guides for details.
 
 - Repository: `C:\Users\Michele\Documents\hg-engine\Shadows Of Time\rework\CLEAN\hg-engine`
 - Branch: `main`
-- Upstream merged: `BluRosie/hg-engine` `upstream/main` at `b578c9906`.
-  Use `git log -1` for the local merge commit.
+- Upstream merged: `BluRosie/hg-engine` `upstream/main` at `b578c9906`
+  in local merge commit `0ba889f85`.
 - Build: Michele ran `make -j12` in the `.merge-upstream` worktree on
   2026-11-23. The generated `test.nds` ran successfully in his emulator.
 - The tested build uses `rom-merge-fixed-v3.nds` as its ROM
@@ -22,8 +22,8 @@ checkout. Start here, then follow the linked guides for details.
   exiting battle, and custom forms/followers. The damage-overlay cache affects
   shared overlay management; see `tests/overlay_cache.c` and the local merge
   investigation notes for its checks and limitations.
-- The pre-existing local change to `data/Encounters.c` is intentionally
-  uncommitted and must be preserved across the merge.
+- The local encounter edits are committed: Rock Tunnel 1F and Routes 1, 2,
+  3, 4 and 8. The tested ROM includes these encounter tables.
 
 ## Important Local Decisions
 
