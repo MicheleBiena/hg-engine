@@ -120,8 +120,6 @@ arm9 02054474 00
 arm9 02054474 88
 #endif
 
-# fix encore to 3 turns
-0012 02240C66 03 20
 # fix disable to 4 turns
 0012 0224099A 04 20
 # cap total fury cutter damage increases to 3 total turns
@@ -449,9 +447,9 @@ arm9 020550E0 1C C6 0F 02
 #ifdef EXPAND_TRAINER_PRIZE_MONEY
 
 # PrizeMoney table range
-0012 0223FBD0 81
-0012 0223FBD4 81
-0012 0223FBDC 81
+0012 0223FBD0 8A
+0012 0223FBD4 8A
+0012 0223FBDC 8A
 
 #else
 
@@ -563,3 +561,16 @@ arm9 020649B4 64 E2 0F 02
 #else
 0053 080016BA FC 00
 #endif
+
+# GetBoxmonSpriteCharAndPlttNarcIds always call GetMonSpriteCharAndPlttNarcIdsEx
+arm9 020701AC 08 E0
+
+# sub_02070854 always call GetMonPicHeightBySpeciesGenderForm
+arm9 020708B0 06 E0
+
+# Restore vanilla instructions at hooks and an Encore patch removed upstream.
+# Project ROMs may already contain the previous hg-engine implementation.
+0012 02251D28 F8 B5 8C B0 14 98 0D 1C 14 90 15 98 02 92 15 90 10 1C 1C 1C 12 9F 13 9E
+0012 02257FA0 F0 B5 85 B0 0D 1C 69 6E
+0012 02240C66 C8 1C
+0012 022408AC 38 1C FB F7 73 FA 11 49

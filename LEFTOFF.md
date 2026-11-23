@@ -1,6 +1,6 @@
 # Shadows Of Time hg-engine Leftoff
 
-Last updated: 2026-08-31
+Last updated: 2026-11-23
 
 This file is the handoff entry point for future chats and local work on this
 checkout. Start here, then follow the linked guides for details.
@@ -9,16 +9,21 @@ checkout. Start here, then follow the linked guides for details.
 
 - Repository: `C:\Users\Michele\Documents\hg-engine\Shadows Of Time\rework\CLEAN\hg-engine`
 - Branch: `main`
-- Latest local commit: 2026-08-31 upstream merge commit; use `git log -1` for
-  the exact hash.
-- Upstream merged: `BluRosie/hg-engine` `upstream/main` at `dacca858e`.
-- Merge status: completed locally; no Git conflicts remain.
-- Build status: not run by Codex for the 2026-08-31 merge. Michele should run
-  `make clean`/`make -j12`.
-- Runtime smoke tests: pending for the 2026-08-31 merge. Previous smoke tests
-  confirmed boot, DSPRE event entries, Vivillon Garden overworld, Kecleon Alt
-  party/follower behavior, and matrix 0 outdoor maps after restoring
-  `MON_OVERWORLD_TAG_START` to `1050`.
+- Upstream merged: `BluRosie/hg-engine` `upstream/main` at `b578c9906`.
+  Use `git log -1` for the local merge commit.
+- Build: Michele ran `make -j12` in the `.merge-upstream` worktree on
+  2026-11-23. The generated `test.nds` ran successfully in his emulator.
+- The tested build uses `rom-merge-fixed-v3.nds` as its ROM
+  input. This input contains two migrated DSPRE event tags and restores four
+  obsolete hook patches. The original main-checkout `rom.nds` was retained;
+  use `make -j12 ROMNAME=rom-merge-fixed-v3.nds` for a build
+  from the main checkout until the input is deliberately migrated.
+- Further regression coverage is needed for trainer dialogue, Bag/Pokemon,
+  exiting battle, and custom forms/followers. The damage-overlay cache affects
+  shared overlay management; see `tests/overlay_cache.c` and the local merge
+  investigation notes for its checks and limitations.
+- The pre-existing local change to `data/Encounters.c` is intentionally
+  uncommitted and must be preserved across the merge.
 
 ## Important Local Decisions
 

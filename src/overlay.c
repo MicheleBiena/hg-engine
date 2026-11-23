@@ -18,8 +18,8 @@ struct LinkedOverlayList gLinkedOverlayList[] = {
 };
 
 // entirely clean up overlays if the first one is being unloaded
-u8 gCleanupOverlayList[][4] = {
-    { OVERLAY_BATTLE_EXTENSION, OVERLAY_BATTLECONTROLLER_BEFOREMOVE, OVERLAY_SERVERBEFOREACT, OVERLAY_BATTLECONTROLLER_MOVEEND },
+u8 gCleanupOverlayList[][5] = {
+    { OVERLAY_BATTLE_EXTENSION, OVERLAY_BATTLECONTROLLER_BEFOREMOVE, OVERLAY_SERVERBEFOREACT, OVERLAY_BATTLECONTROLLER_MOVEEND, OVERLAY_CALCBASEDAMAGE },
 };
 
 // if the first one is being loaded, attempt to unload the remaining ones first.  the first one takes priority over the others.
@@ -93,6 +93,10 @@ unloadSecond:
     }
 }
 
+// The damage overlay may remain resident between calculations, but it must
+// never be evicted while its code is executing.
+static u32 sDamageOverlayInUse;
+
 u32 LONG_CALL HandleLoadOverlay(u32 ovyId, u32 loadType)
 {
     u32 result;
@@ -105,6 +109,13 @@ u32 LONG_CALL HandleLoadOverlay(u32 ovyId, u32 loadType)
 #endif // DEBUG_PRINT_OVERLAY_LOADS
 
 loadExtension:
+    if (ovyId == OVERLAY_CALCBASEDAMAGE && IsOverlayLoaded(ovyId)) {
+        return TRUE;
+    }
+    if (ovyId != OVERLAY_CALCBASEDAMAGE && !sDamageOverlayInUse
+        && IsOverlayLoaded(OVERLAY_CALCBASEDAMAGE) && !CanOverlayBeLoaded(ovyId)) {
+        UnloadOverlayByID(OVERLAY_CALCBASEDAMAGE);
+    }
     for (i = 0; i < NELEMS(gOverlayPriorityList); i++) {
         if (gOverlayPriorityList[i][0] == ovyId) {
             for (u32 j = 1; j < NELEMS(gOverlayPriorityList[0]); j++) {
@@ -209,4 +220,20 @@ u32 LONG_CALL IsOverlayLoaded(u32 ovyId)
     }
 
     return 0;
+}
+
+u32 LONG_CALL LoadDamageCalculationOverlay(u32 ovyId, u32 loadType)
+{
+    u32 result = HandleLoadOverlay(ovyId, loadType);
+    if (result) {
+        sDamageOverlayInUse++;
+    }
+    return result;
+}
+
+void LONG_CALL ReleaseDamageCalculationOverlay(u32 ovyId UNUSED)
+{
+    if (sDamageOverlayInUse) {
+        sDamageOverlayInUse--;
+    }
 }

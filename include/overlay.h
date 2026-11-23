@@ -27,5 +27,7 @@ u32 LONG_CALL LoadOverlayNoInitAsync(u32 mode, u32 overlayID);
 void LONG_CALL UnloadOverlayByID(u32 ovyId);
 u32 LONG_CALL HandleLoadOverlay(u32 ovyId, u32 loadType);
 u32 LONG_CALL IsOverlayLoaded(u32 ovyId);
+u32 LONG_CALL LoadDamageCalculationOverlay(u32 ovyId, u32 loadType);
+void LONG_CALL ReleaseDamageCalculationOverlay(u32 ovyId);
 
 #endif // OVERLAY_H
